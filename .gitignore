@@ -4,6 +4,3 @@ dist/
 .DS_Store
 .venv/
 .env*
-# Source documents: kept out until sharing them publicly is confirmed
-public/library/
-public/pages.json

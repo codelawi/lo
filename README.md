@@ -11,5 +11,3 @@ Bilingual (English / Arabic) study and mission app for liaison officers, built w
 - `npm run package` checks, builds and makes `lo-academy-site.zip`, ready to unzip into a website folder (domain or subfolder, https needed). It includes a hidden `.htaccess` for Apache hosts
 - Progress, forms and log are stored in the browser. Use My log > Backup to keep a copy
 - Phone and offline use there need the `dist` folder on an https address
-
-**Source documents:** `public/library/` and `public/pages.json` are not in this repository. Rebuild them from your own copies with `scripts/build_library.py` before `npm run build`; without them, document pages and file search do not work.
