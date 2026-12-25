@@ -1,0 +1,27 @@
+{
+  "name": "lo-academy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/make-sw.mjs",
+    "package": "npm run check && npm run build && rm -f lo-academy-site.zip && cd dist && zip -qr ../lo-academy-site.zip .",
+    "preview": "vite preview --host 127.0.0.1 --port 4180",
+    "check": "node scripts/check-content.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "lucide-react": "^1.96.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

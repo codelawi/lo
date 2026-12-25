@@ -1,0 +1,126 @@
+// The mission as a map. Each stop: position, icon, title, time, situation, trouble, and per role [lesson, form or '', ...actions]
+export const roles = [['team', 'Team LO || ضابط الفريق'], ['rdc', 'RDC'], ['ucc', 'UCC'], ['scc', 'SCC'], ['host', 'Host country || الدولة المضيفة'], ['excon', 'EXCON']];
+export const W = 1100, H = 2520;
+export default [
+{ id:'alert', x:250, y:190, i:'bell', t:'The alert || الإنذار', w:'Hour 0 || الساعة 0', s:'A red GDACS alert. A strong earthquake hit another country. || تنبيه أحمر من GDACS. ضرب زلزال قوي دولة أخرى.', x2:'No VOSOCC access? Ask a colleague with an account to read it to you, and reset yours today. || لا يمكنك دخول VOSOCC؟ اطلب من زميل لديه حساب قراءته لك وأصلح حسابك اليوم.', r:{
+ team:['vosocc/status','','Open the event on the VOSOCC and read everything || افتح الحدث على VOSOCC واقرأ كل شيء','Set your team to Monitoring || اختر حالة Monitoring لفريقك','Tell your Team Leader: where, how strong, is help requested? || أبلغ قائد فريقك: أين، ما القوة، هل طُلبت المساعدة؟'],
+ rdc:['rdc/what','','Check on the VOSOCC if an RDC is already open || تحقق على VOSOCC هل يوجد RDC مفتوح','Warn the trained RDC staff to be ready || نبّه موظفي RDC المدربين للاستعداد'],
+ ucc:['ucc/establish','','Start a list of teams and their status || ابدأ قائمة بالفرق وحالتها','Look for the contact details of LEMA || ابحث عن بيانات الاتصال بـ LEMA'],
+ scc:['scc/when','','No sectors yet. Look at the size of the affected area || لا توجد قطاعات بعد. انظر إلى حجم المنطقة المتضررة'],
+ host:['host/request','','Start the rapid assessment || ابدأ التقييم السريع','Inform the INSARAG Secretariat and post on the VOSOCC || أبلغ أمانة INSARAG وانشر على VOSOCC'],
+ excon:['excon/setup','','Send the alert inject and start the exercise clock || أرسل مدخل الإنذار وابدأ توقيت التمرين']}},
+{ id:'decide', x:575, y:165, i:'landmark', t:'Go or not? || نذهب أم لا؟', w:'First hours || الساعات الأولى', s:'Your government waits for a request from the affected country. || تنتظر حكومتك طلباً من الدولة المتضررة.', x2:'No request yet? Stay on Stand-by. Do not deploy on your own. || لا يوجد طلب بعد؟ ابقَ على حالة Stand-by ولا تنتشر من تلقاء نفسك.', r:{
+ team:['team/before','country','Fill in the Affected Area Information form || املأ نموذج معلومات المنطقة المتضررة','Check limits: dogs, drones, medicine || تحقق من القيود: الكلاب والطائرات المسيّرة والطب','Give the facts to those who decide || قدّم الحقائق لأصحاب القرار','Change the status when the decision is made || غيّر الحالة عند اتخاذ القرار'],
+ rdc:['rdc/staff','','Choose at least two people for the RDC || اختر شخصين على الأقل لـ RDC','Learn which airports are open || اعرف المطارات المفتوحة'],
+ ucc:['ucc/functions','','Name the UCC Manager || عيّن مدير UCC','Heavy sends 4 coordination staff, Medium 2, Light 1 || يرسل الثقيل 4 موظفي تنسيق والمتوسط 2 والخفيف 1'],
+ scc:['scc/run','','Name someone who could lead a sector later || حدد من يستطيع قيادة قطاع لاحقاً'],
+ host:['host/request','','Decide early, update later || قرر مبكراً وحدّث لاحقاً','State which teams you need and any limits || حدد الفرق المطلوبة وأي قيود'],
+ excon:['excon/setup','','Play the government: send the official request || مثّل دور الحكومة: أرسل الطلب الرسمي']}},
+{ id:'pack', x:860, y:315, i:'package', t:'Prepare || التجهيز', w:'Before hour 10 || قبل الساعة 10', s:'The answer is yes. The clock is running. || الجواب نعم، والوقت يمر.', x2:'A document is missing? Replace the person or the item. Do not discover it at the border. || وثيقة ناقصة؟ استبدل الشخص أو الغرض، ولا تكتشف ذلك عند الحدود.', r:{
+ team:['icms/prepare','factsheet','Status Mobilizing, Fact Sheet on VOSOCC and ICMS || الحالة Mobilizing وبيانات الفريق على VOSOCC وICMS','Delete old surveys, download the new forms || احذف الاستبيانات القديمة ونزّل النماذج الجديدة','All entry documents in one folder, with paper copies || كل وثائق الدخول في ملف واحد مع نسخ ورقية','Print and download maps || اطبع الخرائط ونزّلها'],
+ rdc:['rdc/establish','','Load the RDC kit so it comes off first || حمّل معدات RDC بحيث تُنزَّل أولاً','Pack the flag, arrows, printed forms and information sheets || جهّز العلم والأسهم والنماذج وأوراق المعلومات'],
+ ucc:['ucc/establish','','Pack the UCC kit, maps and wall displays || جهّز معدات UCC والخرائط ولوحات العرض','Print the LEMA meeting form || اطبع نموذج اجتماع LEMA'],
+ scc:['icms/filters','','Practise the sector filter in ICMS || تدرّب على مرشح القطاع في ICMS'],
+ host:['host/mechanism','','Clear customs, visas and drone rules || سهّل الجمارك والتأشيرات وقواعد الطائرات المسيّرة','Prepare transport and BoO sites || جهّز النقل ومواقع BoO'],
+ excon:['excon/copy','','Prepare the forms and save them in the Outbox || جهّز النماذج واحفظها في Outbox']}},
+{ id:'depart', x:600, y:480, i:'takeoff', t:'Departure || المغادرة', w:'By hour 10 || بحلول الساعة 10', s:'Your home airport. The aircraft is loading. || مطار بلدك، ويجري تحميل الطائرة.', x2:'Flight delayed? Update the arrival time on VOSOCC and ICMS. The RDC plans with it. || تأخرت الرحلة؟ حدّث وقت الوصول على VOSOCC وICMS لأن RDC يخطط بناءً عليه.', r:{
+ team:['comm/security','','Give the security briefing || قدّم الإحاطة الأمنية','Confirm aircraft, flight and arrival time in the Fact Sheet || أكّد الطائرة والرحلة ووقت الوصول في بيانات الفريق','Check dangerous goods papers || راجع أوراق المواد الخطرة'],
+ rdc:['rdc/airport','','Read the list of questions for the airport manager || اقرأ قائمة الأسئلة لمدير المطار'],
+ ucc:['ucc/lema','','Agree who speaks at the first LEMA meeting || اتفقوا على من يتحدث في الاجتماع الأول مع LEMA'],
+ scc:['scc/when','','Study maps for rivers and main roads: possible borders || ادرس الأنهار والطرق الرئيسية على الخريطة: حدود محتملة'],
+ host:['host/receive','','Send representatives to the airport and the future UCC || أرسل ممثلين إلى المطار وإلى موقع UCC المتوقع'],
+ excon:['excon/control','','Check departure time against the 10-hour limit || قارن وقت المغادرة بحد الساعات العشر']}},
+{ id:'flight', x:690, y:830, i:'plane', t:'In the air || في الجو', w:'Travel || السفر', s:'The last quiet hours. Use them. || آخر ساعات هادئة، فاستغلها.', x2:'No internet on board? Work from the downloaded pages and maps. || لا يوجد إنترنت؟ اعمل من الصفحات والخرائط المنزّلة.', r:{
+ team:['start/ethics','','Brief the team on culture and conduct || قدّم للفريق إحاطة عن الثقافة والسلوك','Practise how you introduce yourself without abbreviations || تدرّب على التعريف بنفسك دون اختصارات','Rest || خذ قسطاً من الراحة'],
+ rdc:['rdc/staff','','Split roles: Manager, Operations, Support || وزّع الأدوار: المدير والعمليات والدعم','Write the first shift plan || اكتب خطة المناوبات الأولى'],
+ ucc:['ucc/functions','','Split the five functions || وزّع الوظائف الخمس','Update the list of incoming teams || حدّث قائمة الفرق القادمة'],
+ scc:['scc/run','','Rest. You may start work immediately || خذ قسطاً من الراحة، فقد تبدأ فوراً'],
+ host:['host/receive','','Tell the airport which teams land next || أبلغ المطار بالفرق التي ستهبط تالياً'],
+ excon:['excon/setup','','Check that all devices show the right event || تأكد أن كل الأجهزة تعرض الحدث الصحيح']}},
+{ id:'border', x:790, y:1115, i:'passport', t:'Border and customs || الحدود والجمارك', w:'On arrival || عند الوصول', s:'You land in the affected country. The airport is full. || هبطت في الدولة المتضررة، والمطار مزدحم.', x2:'Stopped at customs? Stay polite and call the RDC. || أوقفتك الجمارك؟ ابقَ مهذباً واتصل بـ RDC.', r:{
+ team:['team/arrival','','Show one folder with all documents || أظهر ملفاً واحداً فيه كل الوثائق','Keep people, dogs and equipment together || أبقِ الأفراد والكلاب والمعدات معاً','Note anything new to help the next team || دوّن أي جديد يفيد الفريق التالي'],
+ rdc:['rdc/establish','','Meet the airport manager: condolences, who you are, permission || قابل مدير المطار: التعازي والتعريف والإذن','Agree the process with immigration and customs || اتفق على الإجراءات مع الهجرة والجمارك'],
+ ucc:['ucc/lema','','Ask who can bring you to LEMA || اسأل من يوصلك إلى LEMA'],
+ scc:['scc/run','','Travel on with your team || تابع مع فريقك'],
+ host:['host/mechanism','','Open a fast lane for rescue teams || افتح مساراً سريعاً لفرق الإنقاذ','Allow equipment, medicine and dogs quickly || اسمح بالمعدات والأدوية والكلاب بسرعة'],
+ excon:['excon/control','','Add one customs problem and watch the reaction || أضف مشكلة جمركية واحدة وراقب رد الفعل']}},
+{ id:'rdc', x:510, y:1165, i:'flag', t:'RDC || RDC', w:'On arrival || عند الوصول', s:'The Reception and Departure Centre is the first door. || مركز الاستقبال والمغادرة هو الباب الأول.', x2:'No RDC here? If you are the first classified team, you open it. || لا يوجد RDC؟ إن كنتم أول فريق مصنّف فعليكم إنشاؤه.', r:{
+ team:['team/arrival','rdcbrief','Send two people to register || أرسل شخصين للتسجيل','Get BoO, UCC, transport, route and safety || احصل على BoO وUCC والنقل والطريق والسلامة','Offer staff to the RDC || اعرض موظفين على RDC','VOSOCC: Deployed. ICMS: in country || VOSOCC: حالة Deployed. ICMS: حالة in country'],
+ rdc:['rdc/run','rdcbrief','Put up flag and desk, and post “operational” || ضع العلم والمكتب وانشر operational','Register every team, INSARAG or not || سجّل كل فريق سواء من INSARAG أو غيره','Brief up to 3 people per team || قدّم الإحاطة لثلاثة كحد أقصى من كل فريق','Tell the UCC who is coming || أبلغ UCC بالقادمين'],
+ ucc:['ucc/establish','','Agree with the RDC who calls, how and when || اتفق مع RDC على من يتصل وكيف ومتى'],
+ scc:['rdc/run','','Collect the briefing handout and map || استلم نشرة الإحاطة والخريطة'],
+ host:['host/receive','','Keep a representative at the desk || أبقِ ممثلاً عند المكتب','Help with transport and interpreters || ساعد في النقل والمترجمين'],
+ excon:['icms/demob','','Inject other teams arriving with Fact Sheets || أدخل فرقاً أخرى قادمة ببياناتها']}},
+{ id:'lema', x:235, y:1300, i:'handshake', t:'Meet LEMA || لقاء LEMA', w:'First hours in country || الساعات الأولى في الدولة', s:'LEMA leads the response. They are exhausted and grieving. || تقود LEMA الاستجابة، وهم مرهقون وحزينون.', x2:'LEMA has no time? Ask only for priorities, a place, one contact name and the next meeting. || لا وقت لدى LEMA؟ اسأل فقط عن الأولويات والمكان واسم جهة اتصال وموعد الاجتماع القادم.', r:{
+ team:['start/picture','','Leave coordination talks with LEMA to the UCC || اترك التنسيق مع LEMA لـ UCC','No UCC yet and you are first? Go yourself || لا توجد UCC وأنتم الأوائل؟ اذهب بنفسك'],
+ rdc:['rdc/what','','Tell LEMA that an RDC is open at the airport || أبلغ LEMA بأن RDC مفتوح في المطار'],
+ ucc:['ucc/lema','lema','Condolences, plain introduction, offer to help || التعازي والتعريف ببساطة وعرض المساعدة','Fill in the meeting form while you talk || املأ نموذج الاجتماع أثناء الحديث','Agree UCC and BoO places and the next meeting || اتفق على مكاني UCC وBoO والاجتماع القادم'],
+ scc:['scc/when','','Does LEMA already have sectors? Use their names || هل لدى LEMA قطاعات؟ استخدم أسماءها'],
+ host:['host/receive','lema','Give priorities, sectors, known worksites and hospitals || قدّم الأولويات والقطاعات والمواقع المعروفة والمستشفيات','Name one contact person || حدد جهة اتصال واحدة'],
+ excon:['excon/what','','Play a tired LEMA commander with little time || مثّل قائد LEMA مرهقاً ووقته قليل']}},
+{ id:'ucc', x:545, y:1440, i:'network', t:'UCC || UCC', w:'First day || اليوم الأول', s:'The coordination cell. It may start in a car park. || خلية التنسيق، وقد تبدأ في موقف سيارات.', x2:'Nobody answers at the UCC? Set up your BoO and keep trying. Do not start other work without approval. || لا أحد يرد في UCC؟ جهّز BoO واستمر في المحاولة، ولا تبدأ عملاً آخر دون موافقة.', r:{
+ team:['team/withucc','','Introduce your team and capacity || عرّف بفريقك وقدراته','Get the assignment in writing || استلم التكليف كتابة','Write down GPS datum, frequencies and report times || دوّن مرجع GPS والترددات ومواعيد التقارير','Provide your coordination staff || وفّر موظفي التنسيق'],
+ rdc:['rdc/run','','Ask the UCC where each new team should go || اسأل UCC عن وجهة كل فريق جديد'],
+ ucc:['ucc/assign','assign','Set up flag, maps, power, phones and paper backup || جهّز العلم والخرائط والكهرباء والهواتف والبديل الورقي','Fill the five functions || وزّع الوظائف الخمس','Assign, call the team and get a yes || كلّف واتصل بالفريق واحصل على موافقته'],
+ scc:['scc/run','','Take your sector plan and team list || استلم خطة القطاع وقائمة الفرق'],
+ host:['host/receive','','Place your liaison in the UCC, or meet every day || ضع ضابط ارتباط في UCC أو اجتمع يومياً'],
+ excon:['excon/control','','Watch: is every assigned team really called? || راقب: هل يُتصل فعلاً بكل فريق مكلّف؟']}},
+{ id:'boo', x:865, y:1500, i:'tent', t:'Base of Operations || قاعدة العمليات', w:'First day || اليوم الأول', s:'Your camp: at least 50 × 40 m on hard, safe ground. || معسكرك: 50 × 40 م على الأقل على أرض صلبة وآمنة.', x2:'The place is unsafe? Send photos and GPS to the UCC and ask for another. || المكان غير آمن؟ أرسل الصور وGPS إلى UCC واطلب بديلاً.', r:{
+ team:['field/boo','evac','Send the GPS of the BoO to the UCC || أرسل GPS الخاص بـ BoO إلى UCC','Fill in the evacuation plan and mark the assembly point || املأ خطة الإخلاء وحدد نقطة التجمع','Tell everyone the horn signals || عرّف الجميع بإشارات البوق'],
+ rdc:['rdc/staff','','Plan rest and food for RDC staff at the airport || خطط لراحة موظفي RDC وطعامهم في المطار'],
+ ucc:['field/boo','','Keep BoOs near the UCC and worksites || اجعل مواقع BoO قريبة من UCC والمواقع'],
+ scc:['scc/run','','Your SCC is usually in your team’s BoO. Make space || يكون SCC عادة في BoO فريقك، فخصص مكاناً'],
+ host:['host/receive','','Provide fuel, water access and security || وفّر الوقود والماء والأمن'],
+ excon:['comm/evac','','Test the evacuation alarm once || اختبر إنذار الإخلاء مرة واحدة']}},
+{ id:'worksite', x:800, y:1775, i:'building', t:'The worksite || موقع العمل', w:'Day and night || ليلاً ونهاراً', s:'A collapsed building. Someone is calling from inside. || مبنى منهار وشخص ينادي من الداخل.', x2:'Three short horn blasts? Leave at once, then count your people. || ثلاث نفخات قصيرة؟ اخرج فوراً ثم احصر أفرادك.', r:{
+ team:['icms/collect','worksite','Send a Worksite Report as soon as you arrive || أرسل تقرير الموقع فور الوصول','Check marking, hazards and triage category || تحقق من العلامة والمخاطر وفئة الفرز','Do the QA of your squads’ forms || راجع نماذج مجموعاتك (QA)','Ask the UCC for cranes, timber or fuel || اطلب من UCC الرافعات أو الأخشاب أو الوقود'],
+ rdc:['rdc/run','','Keep registering. New teams still arrive || واصل التسجيل، فالفرق لا تزال تصل'],
+ ucc:['icms/dash','','Sites without a first report? Call the team || مواقع دون أول تقرير؟ اتصل بالفريق','Check forms waiting over 3 hours || راجع النماذج المنتظرة أكثر من 3 ساعات'],
+ scc:['scc/run','','Follow every site in your sector || تابع كل موقع في قطاعك','Report urgent needs to the UCC || أبلغ UCC بالاحتياجات العاجلة'],
+ host:['host/receive','','Arrange heavy machinery and site security || وفّر الآليات الثقيلة وأمن المواقع'],
+ excon:['excon/copy','','Send triage and victim forms on schedule || أرسل نماذج الفرز والضحايا حسب الجدول']}},
+{ id:'hospital', x:470, y:1790, i:'ambulance', t:'Hand over a victim || تسليم ضحية', w:'Day and night || ليلاً ونهاراً', s:'A person is out alive. They need a hospital now. || خرج شخص حياً ويحتاج إلى مستشفى الآن.', x2:'Hospital full? Ask the UCC, which asks LEMA. || المستشفى ممتلئ؟ اسأل UCC وهي تسأل LEMA.', r:{
+ team:['icms/collect','victim','Follow the handover procedure of LEMA || اتبع إجراءات التسليم لدى LEMA','Fill in the Victim Extrication form || املأ نموذج استخراج الضحية','Protect the person from cameras || احمِ الشخص من الكاميرات'],
+ rdc:['rdc/what','','Medical teams landing? Direct them as agreed with LEMA || فرق طبية قادمة؟ وجّهها حسب الاتفاق مع LEMA'],
+ ucc:['ucc/lema','','Keep the hospital list and rules up to date || أبقِ قائمة المستشفيات والقواعد محدّثة'],
+ scc:['icms/dash','','Check that the victim numbers of your sector are right || تأكد من صحة أعداد الضحايا في قطاعك'],
+ host:['host/receive','','Say which hospitals have space and how to treat the deceased || حدد المستشفيات المتاحة وإجراءات المتوفين'],
+ excon:['excon/copy','','Change number, place and time in each copied victim form || غيّر الرقم والمكان والوقت في كل نموذج ضحية منسوخ']}},
+{ id:'sectors', x:215, y:1700, i:'grid', t:'Sectors || القطاعات', w:'When teams exceed 5-8 || عند تجاوز 5-8 فرق', s:'Twelve teams now. One cell cannot follow them all. || أصبح هناك اثنا عشر فريقاً ولا تكفي خلية واحدة.', x2:'Two teams at one site and none at the next? Compare the sector map with the assignments. || فريقان في موقع ولا أحد في التالي؟ قارن خريطة القطاع بالتكليفات.', r:{
+ team:['scc/run','','Now report to your SCC, not the UCC || ارفع تقاريرك الآن إلى SCC لا إلى UCC','Attend the sector briefings || احضر إحاطات القطاع'],
+ rdc:['rdc/run','','Tell new teams their sector and SCC || أبلغ الفرق الجديدة بقطاعها وبـ SCC'],
+ ucc:['scc/when','','Agree sectors with LEMA and draw them in ICMS || اتفق على القطاعات مع LEMA وارسمها في ICMS','Only you move teams between sectors || أنت وحدك تنقل الفرق بين القطاعات'],
+ scc:['scc/run','','Open the SCC and brief your teams || افتح SCC وقدّم إحاطة لفرقك','Use the sector filter in ICMS || استخدم مرشح القطاع في ICMS','Too many sites? Give teams zones || مواقع كثيرة؟ وزّع مناطق Zones على الفرق'],
+ host:['host/receive','','Give each SCC a local contact || حدد جهة اتصال محلية لكل SCC'],
+ excon:['excon/control','','Raise the number of teams until sectors are needed || زد عدد الفرق حتى تصبح القطاعات ضرورية']}},
+{ id:'briefing', x:330, y:1985, i:'presentation', t:'Daily briefing || الإحاطة اليومية', w:'Every 8, 12 or 24 hours || كل 8 أو 12 أو 24 ساعة', s:'Reports go up, decisions come down. Every period. || تصعد التقارير وتنزل القرارات في كل فترة.', x2:'Missed the briefing? Get the notes from the UCC the same hour. || فاتتك الإحاطة؟ احصل على الملاحظات من UCC في الساعة نفسها.', r:{
+ team:['ucc/briefing','','Send your report before the briefing || أرسل تقريرك قبل الإحاطة','Send someone who can decide || أرسل من يملك صلاحية القرار','Then brief your own team || ثم قدّم إحاطة لفريقك'],
+ rdc:['rdc/staff','','Send the numbers of teams to the UCC || أرسل أعداد الفرق إلى UCC'],
+ ucc:['ucc/briefing','sitrep','SMART objectives with LEMA || أهداف SMART مع LEMA','Short briefing: changes, safety, plan, next time || إحاطة قصيرة: التغييرات والسلامة والخطة والموعد القادم','Start planning demobilisation || ابدأ التخطيط لإنهاء المهمة'],
+ scc:['ucc/briefing','sitrep','Represent your teams at the UCC briefing || مثّل فرقك في إحاطة UCC','Then brief the sector || ثم قدّم إحاطة للقطاع'],
+ host:['host/receive','','Join and confirm priorities || شارك وأكّد الأولويات'],
+ excon:['excon/control','','Change one priority and see if the plan follows || غيّر أولوية واحدة وراقب هل تتغير الخطة']}},
+{ id:'demob', x:640, y:2110, i:'handover', t:'Hand over and pack || التسليم والتوضيب', w:'End of rescue || نهاية الإنقاذ', s:'The country declares the end of the rescue phase. || أعلنت الدولة انتهاء مرحلة الإنقاذ.', x2:'Asked to leave equipment? Only with a signed transfer form, through the UCC and LEMA. || طُلب منك ترك معدات؟ فقط بنموذج نقل ملكية موقّع وعبر UCC وLEMA.', r:{
+ team:['team/leaving','summary','Agree a stand-down time with the UCC || اتفق مع UCC على وقت التوقف','Hand over your worksites || سلّم مواقعك','Mission Summary to the UCC || سلّم ملخص المهمة إلى UCC','Complete the demobilisation part of the Fact Sheet || أكمل جزء إنهاء المهمة في بيانات الفريق'],
+ rdc:['rdc/staff','','Prepare for departures: flights, stands, waiting area || استعد للمغادرات: الرحلات والمواقف ومنطقة الانتظار'],
+ ucc:['ucc/close','','One departure plan for every team || خطة مغادرة لكل فريق','Check that every BoO was left clean || تأكد من نظافة كل BoO','Hand over to the next manager or LEMA || سلّم إلى المدير التالي أو LEMA'],
+ scc:['scc/run','','Close the sector and send the last report || أغلق القطاع وأرسل آخر تقرير'],
+ host:['host/end','','Declare the end officially || أعلن الانتهاء رسمياً','Sign donation forms || وقّع نماذج التبرعات'],
+ excon:['excon/control','','Send the end-of-rescue inject || أرسل مدخل نهاية الإنقاذ']}},
+{ id:'exit', x:900, y:2290, i:'takeoff', t:'Leave through the RDC || المغادرة عبر RDC', w:'Last day || اليوم الأخير', s:'The same desk that welcomed you. || المكتب نفسه الذي استقبلك.', x2:'Mission Summary not handed in yet? Give it to the RDC. || لم تسلّم ملخص المهمة بعد؟ أعطه لـ RDC.', r:{
+ team:['team/leaving','','Check out at the RDC || سجّل المغادرة في RDC','Release drivers, guides and translators || أنهِ عمل السائقين والأدلاء والمترجمين','Thank LEMA and the airport || اشكر LEMA والمطار'],
+ rdc:['rdc/staff','','Register every departure || سجّل كل مغادرة','Last team gone? Restore the place, hand over files and post “closed” || غادر آخر فريق؟ أعد المكان كما كان وسلّم الملفات وانشر الإغلاق'],
+ ucc:['ucc/close','','Announce the closing on the VOSOCC || أعلن الإغلاق على VOSOCC'],
+ scc:['team/leaving','','Leave with your team || غادر مع فريقك'],
+ host:['host/end','','Help with customs and say goodbye || ساعد في الجمارك وودّع الفرق'],
+ excon:['excon/control','','End the exercise and collect all devices || أنهِ التمرين واجمع كل الأجهزة']}},
+{ id:'home', x:215, y:445, i:'home', t:'Home || العودة إلى الوطن', w:'Within 45 days || خلال 45 يوماً', s:'You are back. The mission ends with the report. || عدت إلى وطنك. تنتهي المهمة بالتقرير.', x2:'Someone sleeps badly or is not themselves? Offer support early. || أحدهم لا ينام جيداً أو تغيّر حاله؟ قدّم الدعم مبكراً.', r:{
+ team:['team/leaving','post','Hold the debrief while memories are fresh || اعقد جلسة المراجعة والذاكرة حاضرة','Send the Post Mission Report within 45 days || أرسل تقرير ما بعد المهمة خلال 45 يوماً','Close the mission on the VOSOCC || أغلق المهمة على VOSOCC','Repair and refill the kit || أصلح المعدات وعوّض النواقص'],
+ rdc:['rdc/staff','','Write the RDC lessons learned || اكتب الدروس المستفادة لـ RDC'],
+ ucc:['ucc/close','','Keep copies of files and write lessons learned || احتفظ بنسخ الملفات واكتب الدروس المستفادة'],
+ scc:['ucc/close','','Add the sector lessons to the report || أضف دروس القطاع إلى التقرير'],
+ host:['host/end','','Hold a joint lessons-learned meeting || اعقد اجتماعاً مشتركاً للدروس المستفادة','Improve the national plan || حسّن الخطة الوطنية'],
+ excon:['excon/control','','Debrief with your log of injects and reactions || راجع التمرين باستخدام سجل المدخلات وردود الفعل']}},
+];
+// Curved route between stops: control points for each leg
+export const legs = [[420,90],[760,170],[800,470],[820,640],[600,980],[660,1080],[330,1160],[360,1430],[720,1390],[960,1650],[640,1860],[330,1830],[180,1850],[480,2130],[770,2110],[1290,1300,860,560]];

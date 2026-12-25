@@ -1,0 +1,14 @@
+# Apache hosts: right file types, always check for a new version, keep fingerprinted files
+AddType application/manifest+json .webmanifest
+AddType text/javascript .js .mjs
+<IfModule mod_headers.c>
+  <FilesMatch "(index\.html|sw\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
