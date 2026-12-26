@@ -2,7 +2,7 @@
 // Shared by index.php and send.php. The key and the list of devices live OUTSIDE the website folder,
 // because every publish empties that folder. No names, emails or lesson data are kept.
 declare(strict_types=1);
-if (count(get_included_files()) === 1) { http_response_code(404); exit; }
+if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'lib.php') { http_response_code(404); exit; }
 ini_set('display_errors', PHP_SAPI === 'cli' ? '1' : '0');
 
 const SITE = 'https://lo.coreshop.io';
@@ -18,7 +18,7 @@ function db(): PDO {
     $f = data_dir() . '/devices.sqlite';
     $db = new PDO('sqlite:' . $f, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 10]);
     @chmod($f, 0600);
-    $db->exec('CREATE TABLE IF NOT EXISTS devices (endpoint TEXT PRIMARY KEY, tz TEXT NOT NULL, last TEXT NOT NULL, seen TEXT NOT NULL)');
+    $db->exec('CREATE TABLE IF NOT EXISTS devices (endpoint TEXT PRIMARY KEY, tz TEXT NOT NULL, last TEXT NOT NULL, seen TEXT NOT NULL, gone INTEGER NOT NULL DEFAULT 0)');
     return $db;
 }
 function b64(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); }
@@ -27,13 +27,17 @@ function b64(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-
 function vapid_key(): OpenSSLAsymmetricKey {
     $f = data_dir() . '/key.pem';
     if (!is_file($f)) {
-        $k = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
-        if (!$k || !openssl_pkey_export($k, $pem)) throw new RuntimeException('no key');
-        $tmp = $f . '.' . bin2hex(random_bytes(6));
-        if (file_put_contents($tmp, $pem) !== strlen($pem)) throw new RuntimeException('key not saved');
-        chmod($tmp, 0600);
-        @link($tmp, $f);  // does nothing if another request made the key first
-        unlink($tmp);
+        $lock = fopen(data_dir() . '/key.lock', 'c');  // two first visits at once must not make two keys
+        if (!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException('no key lock');
+        clearstatcache();
+        if (!is_file($f)) {
+            $k = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
+            if (!$k || !openssl_pkey_export($k, $pem)) throw new RuntimeException('no key');
+            foreach (glob($f . '.*') ?: [] as $old) unlink($old);  // unfinished attempts
+            $tmp = $f . '.new';
+            if (file_put_contents($tmp, $pem) !== strlen($pem) || !chmod($tmp, 0600) || !rename($tmp, $f)) throw new RuntimeException('key not saved');
+        }
+        flock($lock, LOCK_UN);
     }
     $k = openssl_pkey_get_private((string) file_get_contents($f));
     if (!$k) throw new RuntimeException('bad key');

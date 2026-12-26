@@ -22,7 +22,7 @@ try {
     $has = $db->prepare('SELECT 1 FROM devices WHERE endpoint = ?'); $has->execute([$u]);
     if (!$has->fetch() && (int) $db->query('SELECT COUNT(*) FROM devices')->fetchColumn() >= MAX_DEVICES) out(503, ['ok' => false]);
     // A new device has just seen its first fact, so its daily one starts tomorrow
-    $db->prepare('INSERT INTO devices (endpoint, tz, last, seen) VALUES (?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET tz = excluded.tz, seen = excluded.seen')
+    $db->prepare('INSERT INTO devices (endpoint, tz, last, seen) VALUES (?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET tz = excluded.tz, seen = excluded.seen, gone = 0')
        ->execute([$u, $tz, $now->format('Y-m-d'), gmdate('Y-m-d')]);
     out(200, ['ok' => true]);
 } catch (Throwable $e) { error_log('lo-push: ' . $e->getMessage()); out(500, ['ok' => false]); }
