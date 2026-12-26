@@ -51,3 +51,6 @@ html[data-page=map] .top{display:none}html[data-page=map] body{overflow:hidden}.
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{.jmap,.toast{display:none!important}}
 @media(hover:none){.btn:hover{background:var(--blue)}.btn.ghost:hover{background:#fff}.card:hover{border-color:transparent}}
+.xl{background:#fff;padding:14px;min-width:min-content}.xl table{border-collapse:collapse;margin-top:10px;width:100%}.xl td{border:1px solid #d5dbe1;padding:6px 8px;vertical-align:top;font-size:inherit;line-height:1.5}.vbox .empty{display:grid;gap:16px;justify-items:center}
+.rows label{cursor:pointer}.snd{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;margin-top:4px;cursor:pointer}.snd .sw{zoom:.8}
+.rows .ic,.rows .ic svg{color:#fff}

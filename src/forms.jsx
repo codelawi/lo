@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { Plus, Printer, Trash2, Download, Upload, FileText } from 'lucide-react';
-import { useT, useStore, useLang, forms, split, go, backup, restore, ask, haptic } from './lib.js';
+import { useT, useStore, useLang, forms, split, go, backup, restore, ask } from './lib.js';
 import { Src } from './pages.jsx';
 const G = [['team', 'Team || الفريق'], ['rdc', 'RDC'], ['ucc', 'UCC'], ['field', 'Field || الميدان'], ['safety', 'Safety || السلامة']];
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };

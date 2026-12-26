@@ -1,6 +1,8 @@
 # Apache hosts: right file types, always check for a new version, keep fingerprinted files
 AddType application/manifest+json .webmanifest
 AddType text/javascript .js .mjs
+AddType application/wasm .wasm
+AddType application/pdf .pdf
 <IfModule mod_headers.c>
   <FilesMatch "(index\.html|sw\.js|manifest\.webmanifest)$">
     Header set Cache-Control "no-cache"

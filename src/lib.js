@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, createContext, useContext } from 'react';
 import { flushSync } from 'react-dom';
+import { feel } from './feel.js';
 import m1 from './content/modules1.js'; import m2 from './content/modules2.js'; import m3 from './content/modules3.js';
 import missions from './content/missions.js'; import quiz from './content/quiz.js'; import glossary from './content/glossary.js';
 import scenarios, { levels } from './content/levels.js'; import forms from './content/forms.js'; import docs from './content/docs.json'; import stops from './content/journey.js';
@@ -39,8 +40,8 @@ export function useRoute() {
   }; window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
   return r;
 }
-export const parentOf = (r) => r[0] === 'practice' && r.length > 1 ? 'practice' : r.length > 1 && r[0] !== 'search' ? r.slice(0, -1).join('/') : ['forms', 'quick', 'log', 'glossary', 'library', 'mission'].includes(r[0]) ? 'more' : 'home';
-export const back = (r) => { mine = true; haptic(); const p = parentOf(r); if (stack.length > 1 && (stack[stack.length - 2] === p || r[0] === 'search')) history.back(); else location.hash = '#/' + p; };
+export const parentOf = (r) => r[0] === 'practice' && r.length > 1 ? 'practice' : r.length > 1 && r[0] !== 'search' ? r.slice(0, -1).join('/') : ['forms', 'quick', 'log', 'glossary', 'library', 'mission', 'about'].includes(r[0]) ? 'more' : 'home';
+export const back = (r) => { mine = true; feel('back'); const p = parentOf(r); if (stack.length > 1 && (stack[stack.length - 2] === p || r[0] === 'search')) history.back(); else location.hash = '#/' + p; };
 export const go = (p) => { location.hash = '#/' + p; };
 export const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -81,8 +82,8 @@ export const dms = (s) => { // accepts 33°59'51.0"S or 33 59 51 S or -33.99
 export const useOf = () => { const l = useLang(); return (a, b) => l === 'ar' ? `${a} من ${b}` : `${a} / ${b}`; };
 
 /* ---------- small phone-like helpers ---------- */
-export const haptic = (ms = 6) => { try { navigator.vibrate?.(ms); } catch { /* not supported */ } };
-export const ask = (title, body, ok, cancel) => new Promise((done) => window.dispatchEvent(new CustomEvent('ask', { detail: { title, body, ok, cancel, done } })));
+export { feel };
+export const ask = (title, body, ok, cancel) => new Promise((done) => feel('alert') || window.dispatchEvent(new CustomEvent('ask', { detail: { title, body, ok, cancel, done } })));
 export const toast = (text, action) => window.dispatchEvent(new CustomEvent('toast', { detail: { text, action } }));
 let promptEvent = null; const installSubs = new Set(); const tell = () => installSubs.forEach((f) => f());
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); promptEvent = e; tell(); }); window.addEventListener('appinstalled', () => { promptEvent = null; tell(); });
