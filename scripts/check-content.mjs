@@ -21,5 +21,8 @@ const cited = (s, w) => s.forEach(([d, p]) => by[d]?.g === 'arabic' || data[d]?.
 const sp = JSON.parse(readFileSync('src/content/speech.json')); links.forEach((k) => ['ar', 'en'].forEach((l) => sp[k]?.[l]?.length && sp[k][l].every(([x]) => x && !/[{}<>|[\]]/.test(x) && (l === 'en' || !/\d/.test(x))) || err.push(`bad speech text ${k} ${l}`)));
 // Lesson audio: a recording of every lesson in both languages
 const au = JSON.parse(readFileSync('src/content/audio.json')); links.forEach((k) => au.len[k]?.length === 2 || err.push('no audio for ' + k)); if (existsSync('audio')) links.forEach((k) => ['ar', 'en'].forEach((l) => existsSync(`audio/${l}/${k.replace('/', '-')}.m4a`) || err.push(`missing file audio/${l}/${k}`)));
+// Daily facts: every lesson has one, in both languages, short enough for a phone notification
+const fc = await g('facts'); fc.forEach(([l, x]) => { walk(x, 'fact ' + l); links.has(l) || err.push('fact link ' + l); const p = x.split(' || '); p.length === 2 && p.every((y) => y.length <= 115 && !/[.?؟]$/.test(y)) || err.push('fact too long or badly ended: ' + x); }); links.forEach((l) => fc.some((f) => f[0] === l) || err.push('no fact for ' + l)); new Set(fc.map((f) => f[1])).size === fc.length || err.push('repeated fact');
+console.log(`${fc.length} daily facts`);
 console.log(`${Object.values(tr).flat().length} source pages in Arabic, ${marks} marked lines`);
 console.log(`${links.size} lessons, ${qz.length} questions, ${sc.length} scenarios, ${js.length} map stops, ${fm.length} forms, ${gl.length} terms, ${docs.length} files, ${texts} texts`); if (err.length) { console.log(err.join('\n')); process.exit(1); } console.log('All checks passed');
