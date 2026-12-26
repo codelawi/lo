@@ -11,5 +11,6 @@ Bilingual (English / Arabic) study and mission app for liaison officers, built w
 - New or updated PDFs: `python3 -m venv .venv && .venv/bin/pip install pypdfium2 openpyxl xlrd`, then `.venv/bin/python scripts/build_library.py ~/Desktop/Work/LIAISON` and `.venv/bin/python scripts/build_sheets.py`, then build again
 - `src/content/levels.js` holds the 36 scenarios in playing order, `src/content/journey.js` the mission map
 - `npm run package` checks, builds and makes `lo-academy-site.zip`, ready to unzip into a website folder (domain or subfolder, https needed). It includes a hidden `.htaccess` for Apache hosts
+- `npm run package` also makes `lo-academy-audio.zip` with the lesson recordings. Unzip it in the same website folder. The recordings are played online only and never saved with the app. See `narration/README.md`
 - Progress, forms and log are stored in the browser. Use My log > Backup to keep a copy
 - Phone and offline use there need the `dist` folder on an https address

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, ChevronRight, ArrowRight, Info, Map as MapI, Target, ClipboardCheck, FileText, Zap, NotebookPen, BookA, Library, Download, Search, X, Volume2, Vibrate, TriangleAlert, FileSearch, Users, Plane, Network, Landmark, RotateCcw, CircleCheck, BookOpen } from 'lucide-react';
 import { useT, useLang, useStore, modules, missions, glossary, quiz, lessonCount, docById, split, go, norm, useOf, ask, feel, scenarios, isOpen, useInstall } from './lib.js';
 import { D, Gps, Marking, Signals, Triage } from './diagrams.jsx';
-import { Question } from './practice.jsx';
+import { Question } from './practice.jsx'; import { Listen } from './listen.jsx';
 import { openDoc } from './viewer.jsx'; import stops from './content/journey.js'; import { canBuzz } from './feel.js';
 export const ICON = { users: Users, plane: Plane, network: Network, landmark: Landmark };
 // Text without Arabic letters keeps its left-to-right order inside the Arabic page
@@ -37,7 +37,7 @@ export function Learn({ r }) {
 const Crumb = ({ a }) => { const t = useT(); return <nav className="crumb" aria-label={t('Path || المسار')}>{a.map(([h, s], i) => <span key={h}>{i > 0 && <ChevronRight size={14} className="flip" />}<a href={'#/' + h}>{t(s)}</a></span>)}</nav>; };
 function Lesson({ m, l, i, d, sd }) {
   const t = useT(); const k = `${m.id}/${l.id}`; const qs = quiz.filter((q) => q[0] === m.id && q[1] === l.id); const mi = modules.indexOf(m); const nx = m.lessons[i + 1] ? `learn/${m.id}/${m.lessons[i + 1].id}` : modules[mi + 1] ? `learn/${modules[mi + 1].id}` : 'practice'; const pv = m.lessons[i - 1];
-  return <article className="lesson"><Crumb a={[['learn', 'Learn || التعلّم'], ['learn/' + m.id, m.title]]} /><p className="step">{t('Lesson || الدرس')} {i + 1} {t('of || من')} {m.lessons.length}</p><h1>{t(l.title)}</h1>
+  return <article className="lesson"><Crumb a={[['learn', 'Learn || التعلّم'], ['learn/' + m.id, m.title]]} /><p className="step">{t('Lesson || الدرس')} {i + 1} {t('of || من')} {m.lessons.length}</p><h1>{t(l.title)}</h1><Listen id={k} title={t(l.title)} />
     {l.b.map((b, n) => <Block key={n} b={b} />)}<Src src={l.src} from={k} />
     {qs.length > 0 && <section className="mini"><h2>{t('Check yourself || اختبر فهمك')}</h2>{qs.map((q) => <Question key={q[2]} q={q} />)}</section>}
     <div className="foot">{pv ? <a className="btn ghost" href={`#/learn/${m.id}/${pv.id}`}>{t('Previous || السابق')}</a> : <span />}<div className="row">{d[k] && <button className="link" onClick={() => sd((x) => { const y = { ...x }; delete y[k]; return y; })}><CircleCheck size={16} />{t('Learned. Undo || تم التعلّم. تراجع')}</button>}<button className="btn" onClick={() => { feel('good'); sd((x) => ({ ...x, [k]: 1 })); go(nx); }}>{d[k] ? t('Next || التالي') : t('Learned, next || تعلّمته، التالي')}<ArrowRight size={18} className="flip" /></button></div></div></article>;

@@ -1,0 +1,5 @@
+// The parts of every lesson, in reading order
+import {writeFileSync} from 'node:fs';const C=new URL('../src/content/',import.meta.url).href;
+const order=['start','vosocc','icms','rdc','ucc','scc','team','excon','field','comm','host','system'];const all=[];for(const f of ['modules1','modules2','modules3'])all.push(...(await import(C+f+'.js')).default);
+const out={};for(const k of order){const m=all.find(x=>x.id===k);for(const l of m.lessons){const U=[['title',l.title]];for(const [t,...c] of l.b){if('p h note warn'.split(' ').includes(t))U.push([t,c[0]]);else if(t==='ul'||t==='ol')c.forEach((x,i)=>U.push([t+(i+1),x]));else if(t==='cards')c.forEach(([a,b])=>U.push(['card',a,b]));else if(t==='two')c.forEach((x)=>{U.push(['side',x[0]]);x.slice(1).forEach((y,i)=>U.push(['ul'+(i+1),y]))});else if(t==='table'){U.push(['th',...c[0]]);c.slice(1).forEach(r=>U.push(['tr',...r]))}else if(t==='d')U.push(['d',c[0]]);else throw t}out[k+'/'+l.id]=U}}
+writeFileSync(process.argv[2],JSON.stringify(out));console.log(Object.keys(out).length,'lessons',Object.values(out).flat().length,'parts');

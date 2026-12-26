@@ -1,0 +1,131 @@
+@start/picture
+1 LEMA leads. Everyone else supports. International teams reach LEMA through the UCC, not directly.
+2 The drawing shows six parts. | LEMA leads the whole response, and sets priorities and objectives. | The OSOCC coordinates all international help. It is set up by UNDAC, and the UCC and RDC are parts of it. | The RDC receives teams at the airport or border, registers them, briefs them, and sends them on. | The UCC is one contact point between LEMA and all USAR teams. It plans, assigns and follows up. | The SCC is used when there are many teams. It coordinates one sector, and reports to the UCC. | And the teams do the work, send forms through ICMS, and report to the SCC or the UCC.
+@vosocc/what
+1 The Virtual OSOCC is a password-protected website run by OCHA. It is the first coordination hub: teams, governments and the UN share information there before and during the response.
+5 Here is how the VOSOCC compares with ICMS.
+6 The VOSOCC is for everyone: teams, governments and the UN. | ICMS is for USAR coordination only.
+7 The VOSOCC holds the situation, announcements and entry rules. | ICMS holds worksites, tasks, reports and victims.
+8 The VOSOCC has a basic Team Fact Sheet. | ICMS has the full Team Fact Sheet.
+9 The VOSOCC is managed by OCHA. | ICMS is managed by the IMTST, called the IMWG in older guides.
+@vosocc/status
+6 The statuses, and what they mean.
+@vosocc/post
+9 Volume five of the twenty twenty-six guidelines says not to publish on the VOSOCC during operations without LEMA approval. When unsure, ask the UCC first.
+@vosocc/moderator
+0 Become a moderator, for the RDC or UCC
+8 Create a shared email for the centre, so the next shift can use it. The lesson text shows an example.
+@vosocc/maps
+3 Write the type, area, scale, paper size, format, extra data and a contact email
+@icms/overview
+2 The work flows in six steps. | The team fills in the form. | Team management checks it. | It appears on the dashboard. | The UCC prioritises and assigns. | The UCC calls the team. | The team works, and sends reports.
+3 The tools: what they are for, and who uses them.
+4 ICMS HUB. | The landing page, with every link, event and guide. | Used by everyone.
+5 Survey one two three. | For filling in forms on the phone, also offline. | Used by field teams.
+6 Arc G I S Explorer. | A map of sectors and worksites, which opens pre-filled forms. | Used by field teams.
+7 Dashboard. | A live picture of the operation. | The UCC acts, and teams view.
+8 UCC App. | For drawing sectors and the event boundary. | Used by the UCC.
+9 QA App. | For checking forms before they are used. | Used by teams, or by the UCC if the check is late.
+@icms/access
+1 Open the website shown in the lesson, or use the link in the UCC section of the VOSOCC
+5 The logins, and what each one can do.
+@icms/dash
+1 The dashboard has six tabs, and each one answers a question.
+2 Summary: what is happening now? Totals for teams, worksites and victims. It is read only. | RDC Team: who is here, and who is coming? Update team status and Fact Sheets, and see what each team can do. | Triage: which site is next? New sites, sorted by confirmed live victims and category. | Operations: how is the work going? Sites assigned, in progress and completed, victims, and expected finish times. | Logistics: what do teams need? New, processing and completed requests. | Photo Gallery: what does the site look like? Photos from the forms, which you can search by worksite ID.
+4 Sixty-two worksites were assigned. Fourteen are in progress and forty-three are completed, which makes fifty-seven. The other five have not sent their first Worksite Report, so call those teams.
+5 The number of people missing at worksites comes only from INSARAG triage forms. It can differ from LEMA's number, so never present it as the official figure.
+@icms/qa
+0 Quality assurance
+@icms/demob
+1 At each stage: what the team does, and who checks.
+2 Before departure. | The Fact Sheet is on ICMS with status deployed, plus paper copies. | The back office checks.
+3 On arrival. | Change the status to in country. | The RDC checks.
+4 When the BoO is known. | Add its location. | The RDC or the UCC checks.
+5 When leaving. | Fill in the last part, and set the status to demobilising. | The UCC or the RDC checks.
+@rdc/establish
+10 The drawing shows a simple layout. The team goes through immigration, then customs, and then reaches the RDC. It has four areas: teams registration, teams briefing, public notices, and staff only.
+@rdc/docs
+1 Permission to enter, as a letter or government request
+6 Dangerous goods declaration, following I A T A rules
+@rdc/staff
+1 The functions, and their main jobs.
+@ucc/cycle
+2 The drawing shows six levels, from top to bottom. | LEMA: priorities and objectives. | OSOCC: overall coordination. | UCC: the plan and the assignments. | SCC: the sector plan. | Team: tasks for its squads. | Rescuers: work on the site.
+4 Smart objectives
+5 S is for specific. | Which sites, and which teams.
+6 M is for measurable. | A number you can check.
+7 [[ˈeɪ]] is for attainable. | Teams can do it.
+8 R is for realistic. | It fits resources and access.
+9 T is for time-bound. | Finished by a set time.
+@scc/when
+1 A UCC can coordinate about five to eight teams well. Above that, split the area and appoint Sector Coordinators.
+2 In the drawing: with fewer than five teams, the UCC coordinates them directly. | From five to eight, get ready to create sectors. | With more than eight, split into sectors, each with its own coordinator.
+5 Name them [[ˈeɪ]], B, C, and so on, but skip the letters I and O, which look like one and zero
+@scc/zones
+2 The ID is the team ID, a dash, a number, and the letter Z. For example: U S A zero one, dash, one Z.
+@team/leaving
+4 Give the UCC the Mission Summary, or give it to the RDC if this was not done
+@excon/what
+3 The EXCON guide is from twenty twenty. In the twenty twenty-six set, demobilisation is part of the Team Fact Sheet, so inject it there.
+@excon/control
+2 Check that the UCC reacts: a new site, then an assignment, then the team is told, then the report is received
+@field/asr
+1 Level one: wide area assessment. A fast look at the whole area, to find damage, hazards, sectors and BoO sites. There is no rescue. It is often done by LEMA, UNDAC or teams. | Level two: worksite triage. Search the sector for sites with live victims, and give each one a category. It is done by USAR teams. | Level three: rapid search and rescue. A few hours for each site, when there are many sites and few teams. It is done by all teams. | Level four: full search and rescue. Deep work to free heavily trapped people, over more than one period. It is done by medium and heavy teams. | Level five: total coverage search and recovery. Search every part, usually to recover the deceased. It is usually done by LEMA.
+@field/triage
+1 Two questions decide the category: what do you know about the victims, and how long will the rescue take?
+2 Category [[ˈeɪ]]: confirmed live victims, and the rescue needs less than twelve hours. This is the first priority. | Category B: confirmed live victims, and the rescue needs more than twelve hours. It needs a strong team for longer. | Category C: possibly live victims. It comes after all sites with confirmed live victims. | Category D: deceased victims only. It is not a rescue site, and may be assigned later as level five.
+@field/ids
+1 How each ID is built.
+2 Team ID. | A three-letter Olympic code and two digits. One to nine is classified, and ten to ninety-nine is not classified. For example: N Z L zero one.
+3 Worksite ID. | The ID of the team that found it, a dash, and a four-digit number. For example: U S A zero two, dash, zero zero five six.
+4 Zone ID. | The team ID, a dash, a number, and the letter Z. For example: U S A zero one, dash, one Z.
+5 Sector ID. | LEMA's name for it, or any letter except I and O. For example: sector [[ˈeɪ]].
+6 Multinational teams use the letters S, [[ˈeɪ]], R, instead of a country code
+9 Older documents use sector IDs like C dash six. The twenty twenty-six rule uses the finding team's ID instead.
+@field/marking
+1 The marking is written in a box on the building, and every team that comes after you reads it.
+2 In the drawing you can change the worksite ID, the hazard and the triage category, and watch the marking change.
+3 The box is about one point two metres by one metre, on the front, near the main entrance
+4 Worksite ID in large letters, about forty centimetres
+5 Team, ASR level and date, about ten centimetres
+8 Appendix five point twenty-eight says orange paint for all markings. Volume three allows any bright contrasting colour. Ask the UCC which one is used.
+@field/victims
+1 The drawing shows five marks. | Under the letter V, write L for live victims or D for deceased, and then the number. | Inside a diamond, write C if the place is clear, or D if there are only deceased victims.
+2 V marks are about fifty centimetres, and sit as close to the victim as possible
+3 L two means two live victims. D three means three deceased. Cross out as people are removed
+4 Rapid clearance: a diamond about twenty by twenty centimetres, with C for clear, or D for deceased only, and the team ID and date
+5 Who decides to use rapid clearance? Volume three says LEMA. Appendix five point twenty-eight also allows the team or the OSOCC. Follow LEMA first.
+@field/signals
+1 There are three signals, and you can play them from the drawing in the lesson.
+2 Evacuate: three short blasts, one second each, repeated until the site is clear. | Stop work and stay quiet: one long blast, three seconds. | Resume work: one long blast, then one short.
+3 Volume five, page twenty-eight, says three long blasts for evacuation. Volume three and Appendix five point twenty-eight both say three short. Use three short, and confirm at the first safety briefing.
+@field/structure
+1 Sides are numbered clockwise from the street, so the street side is number one. | Quarters run from [[ˈeɪ]] to D, starting at the corner of sides one and two. | The letter E is the centre, where lifts and stairs are.
+2 The vest colours.
+@field/gps
+1 Use W G S eighty-four and decimal degrees, unless LEMA says otherwise. Latitude first, then longitude. South and west are negative.
+2 To convert to decimal degrees: take the degrees, add the minutes divided by sixty, then add the seconds divided by three thousand six hundred. The lesson has a converter that does this for you.
+@field/boo
+0 Base of Operations
+1 LEMA or the UCC usually gives you a site. It should be at least fifty by forty metres, and safe.
+@comm/security
+2 Level one: minimal. | Level two: low. | Level three: moderate. | Level four: substantial. | Level five: high. | Level six: extreme.
+@system/insarag
+1 INSARAG is a UN network of countries, N G Os and USAR experts. It was created in nineteen ninety, after teams struggled to work together in Mexico in nineteen eighty-five, and in Armenia in nineteen eighty-eight.
+2 UN General Assembly Resolution fifty-seven, one fifty, from two thousand and two, is its foundation
+3 Three regions: Africa, Europe and the Middle East; the Americas; and Asia-Pacific
+@system/classes
+1 Here is how the three kinds of team compare.
+2 Light team. | Seventeen to twenty people. It works on one worksite, twelve hours a day, for five days, up to ASR level three. It has one coordination staff member.
+3 Medium team. | Forty-two people or more. It works on one worksite, twenty-four hours a day, for seven days. It has two coordination staff.
+4 Heavy team. | Sixty-three people or more. It works on two worksites, twenty-four hours a day, for ten days. It has four coordination staff.
+@system/changes
+0 What changed, from twenty twenty-two to twenty twenty-six
+1 Here is the old, and the new.
+2 Worksite ID. | It was like C dash six. | Now it is like U S A zero two, dash, zero zero five six.
+3 Triage categories. | There were more categories. | Now there are four: [[ˈeɪ]], B, C and D.
+4 Assignment. | It was Briefing Package five point fifteen. | Now it is Assignment Form five point eleven.
+5 Demobilisation. | It was Form five point thirty-two. | Now it is inside Fact Sheet five point four.
+6 Zones. | They were not used. | Now there is one zone for one team.
+7 ICMS management. | It was the IMWG. | Now it is the IMTST.
+8 The twenty twenty-six Guidelines take effect on the first of January, twenty twenty-seven. The twenty twenty-six coordination handbook is still an empty placeholder, so the twenty twenty-two handbook remains the detailed source for the RDC and UCC. Check the INSARAG website for updates.

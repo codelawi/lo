@@ -5,9 +5,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/make-sw.mjs",
-    "package": "npm run check && npm run build && rm -f lo-academy-site.zip && cd dist && zip -qr ../lo-academy-site.zip . -x '*.DS_Store'",
+    "dev": "node narration/device.mjs && vite",
+    "build": "node narration/device.mjs && vite build && node scripts/make-sw.mjs",
+    "package": "node narration/device.mjs && npm run check && npm run build && rm -f lo-academy-site.zip lo-academy-audio.zip && cd dist && zip -qr ../lo-academy-site.zip . -x '*.DS_Store' 'audio/*' && zip -qr0 ../lo-academy-audio.zip audio -x '*.DS_Store'",
     "preview": "vite preview --host 127.0.0.1 --port 4180",
     "check": "node scripts/check-content.mjs"
   },

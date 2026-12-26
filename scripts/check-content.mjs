@@ -1,5 +1,5 @@
 // Checks that every text has English and Arabic, and every source, lesson link and answer exists.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 const g = async (f) => (await import('../src/content/' + f + '.js')).default; const mods = [...await g('modules1'), ...await g('modules2'), ...await g('modules3')];
 const docs = JSON.parse(readFileSync('src/content/docs.json')), by = Object.fromEntries(docs.map((d) => [d.id, d])), pages = new Map(JSON.parse(readFileSync('public/pages.json')).map(([d, n, t]) => [d + ':' + n, t]));
 const [ms, qz, gl, sc, fm] = [await g('missions'), await g('quiz'), await g('glossary'), await g('levels'), await g('forms')]; const err = []; let texts = 0; const links = new Set(mods.flatMap((m) => m.lessons.map((l) => m.id + '/' + l.id)));
@@ -18,5 +18,8 @@ for (const d in tr) { const x = data[d] = JSON.parse(readFileSync(`public/tr/${d
   for (const p in x.t) { const c = x.t[p].flat(3); new Set(c).size === c.length && c.every((i) => i < rows(p)) || err.push(`${d}:${p} has a broken table`); }
   for (const w in x.m) { links.has(w) || fm.some((f) => 'form/' + f.id === w) || err.push('marks for unknown ' + w); for (const p in x.m[w]) x.m[w][p].forEach((i) => { marks++; i < rows(p) || err.push(`${w}: ${d}:${p} has no line ${i}`); }); } }
 const cited = (s, w) => s.forEach(([d, p]) => by[d]?.g === 'arabic' || data[d]?.m[w]?.[p]?.length || err.push(`${w}: no marked lines on ${d}:${p}`)); mods.forEach((m) => m.lessons.forEach((l) => cited(l.src, m.id + '/' + l.id))); fm.forEach((f) => cited([f.src], 'form/' + f.id));
+const sp = JSON.parse(readFileSync('src/content/speech.json')); links.forEach((k) => ['ar', 'en'].forEach((l) => sp[k]?.[l]?.length && sp[k][l].every(([x]) => x && !/[{}<>|[\]]/.test(x) && (l === 'en' || !/\d/.test(x))) || err.push(`bad speech text ${k} ${l}`)));
+// Lesson audio: a recording of every lesson in both languages
+const au = JSON.parse(readFileSync('src/content/audio.json')); links.forEach((k) => au.len[k]?.length === 2 || err.push('no audio for ' + k)); if (existsSync('audio')) links.forEach((k) => ['ar', 'en'].forEach((l) => existsSync(`audio/${l}/${k.replace('/', '-')}.m4a`) || err.push(`missing file audio/${l}/${k}`)));
 console.log(`${Object.values(tr).flat().length} source pages in Arabic, ${marks} marked lines`);
 console.log(`${links.size} lessons, ${qz.length} questions, ${sc.length} scenarios, ${js.length} map stops, ${fm.length} forms, ${gl.length} terms, ${docs.length} files, ${texts} texts`); if (err.length) { console.log(err.join('\n')); process.exit(1); } console.log('All checks passed');

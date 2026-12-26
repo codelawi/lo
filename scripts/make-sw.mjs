@@ -1,5 +1,5 @@
 // Writes dist/sw.js: the app itself is saved on first visit, the PDF library when the user asks.
-import { readdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, statSync, readFileSync, writeFileSync, existsSync, cpSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]);
 const files = walk('dist').map((f) => f.slice(5)).filter((f) => !/sw\.js$|\.DS_Store$|\.map$|\.htaccess$|shot-|\.woff$/.test(f));
@@ -10,6 +10,7 @@ const shell=${JSON.stringify(['./', ...shell])},lib=${JSON.stringify(lib)};
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(shell.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const L=await caches.open(LIB);for(const n of await caches.keys()){if(/^lib-/.test(n)){const o=await caches.open(n);for(const k of await o.keys())if(!await L.match(k))await L.put(k,await o.match(k))}if(/^(shell|lib)-/.test(n)&&n!==SHELL)await caches.delete(n)}const ok=new Set(lib.map(u=>new URL(u,self.registration.scope).href));for(const k of await L.keys())if(!ok.has(k.url))await L.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+if(new URL(r.url).pathname.includes('/audio/'))return;
 if(new URL(r.url).pathname.includes('/library/')){e.respondWith(file(e,r.url.split(/[?#]/)[0]));return}
 e.respondWith((async()=>{const hit=await caches.match(r,{ignoreSearch:true});if(hit)return hit;
 if(r.mode==='navigate'){const i=await caches.match('./index.html');if(i)return i}
@@ -25,3 +26,5 @@ if(e.data==='save')for(const u of lib)if(!have.has(abs(u))){try{const r=await fe
 p.postMessage({n,total:lib.length,done:true})})()));
 `);
 console.log(`sw.js: ${shell.length} app files, ${lib.length} library files, ${(files.reduce((a, f) => a + statSync('dist/' + f).size, 0) / 1e6).toFixed(1)} MB`);
+// Lesson recordings: online only, so they are added after the lists above and never saved on the device
+if (existsSync('audio')) cpSync('audio', 'dist/audio', { recursive: true });
