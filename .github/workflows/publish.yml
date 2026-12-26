@@ -23,6 +23,8 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      - name: Note which version this is (shown at /version.txt)
+        run: echo "${GITHUB_SHA::7} $(date -u +%FT%TZ)" > dist/version.txt
       - name: Make sure the build is complete
         run: |
           test -s dist/index.html
