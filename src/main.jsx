@@ -6,7 +6,7 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-400.css'; import '@fontsource/ib
 import './style.css'; import './ios.css'; import './intro.css';
 import { Lang, useRoute, useStore, split, go, back, feel, toast, useInstall } from './lib.js';
 import { Journey } from './journey.jsx'; import { Overlays } from './ui.jsx'; import { Intro, About } from './intro.jsx'; import { Watermark, Credit, sign } from './credit.jsx';
-import * as P from './pages.jsx'; import { Practice } from './practice.jsx'; import { Forms, Log } from './forms.jsx'; import { LibraryPage, SearchPage, Viewer } from './library.jsx';
+import * as P from './pages.jsx'; import { Practice } from './practice.jsx'; import { Forms, Log } from './forms.jsx'; import { LibraryPage, SearchPage } from './library.jsx'; import { Viewer } from './viewer.jsx';
 
 const NAV = [['home', Home, 'Home || الرئيسية'], ['learn', GraduationCap, 'Learn || التعلّم'], ['map', MapI, 'Mission map || خريطة المهمة'], ['mission', ClipboardCheck, 'Checklists || قوائم المهام'], ['practice', Target, 'Practice || التدريب'], ['forms', FileText, 'Forms || النماذج'], ['quick', Zap, 'Quick tools || أدوات سريعة'], ['log', NotebookPen, 'My log || سجلي'], ['glossary', BookA, 'Glossary || المصطلحات'], ['library', Library, 'Library || المكتبة']];
 class Safe extends Component { state = { e: null }; static getDerivedStateFromError(e) { return { e }; } componentDidUpdate(p) { if (p.k !== this.props.k && this.state.e) this.setState({ e: null }); }

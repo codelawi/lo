@@ -3,12 +3,12 @@ import { Check, ChevronRight, ArrowRight, Info, Map as MapI, Target, ClipboardCh
 import { useT, useLang, useStore, modules, missions, glossary, quiz, lessonCount, docById, split, go, norm, useOf, ask, feel, scenarios, isOpen, useInstall } from './lib.js';
 import { D, Gps, Marking, Signals, Triage } from './diagrams.jsx';
 import { Question } from './practice.jsx';
-import { openDoc } from './library.jsx'; import stops from './content/journey.js'; import { canBuzz } from './feel.js';
+import { openDoc } from './viewer.jsx'; import stops from './content/journey.js'; import { canBuzz } from './feel.js';
 export const ICON = { users: Users, plane: Plane, network: Network, landmark: Landmark };
 // Text without Arabic letters keeps its left-to-right order inside the Arabic page
 export const T = ({ s }) => { const l = useLang(), x = split(s)[l]; return l === 'ar' && !/[\u0600-\u06ff]/.test(x) ? <bdi dir="ltr">{x}</bdi> : x; };
 export const Bar = ({ v, of }) => <div className="bar" role="progressbar" aria-valuenow={v} aria-valuemin="0" aria-valuemax={of}><i style={{ width: (of ? (v / of) * 100 : 0) + '%' }} /></div>;
-export const Src = ({ src }) => { const t = useT(); return <div className="src"><FileSearch size={16} /><span>{t('Source || المصدر')}</span>{src.map(([d, p], i) => <button key={i} onClick={() => openDoc(d, p)}>{docById[d].ext === 'pdf' ? <><bdi dir="ltr">{short(d)}</bdi> · {t('p. || ص')} {p}</> : <bdi dir="ltr">{short(d)}</bdi>}</button>)}</div>; };
+export const Src = ({ src, from }) => { const t = useT(); return <div className="src"><FileSearch size={16} /><span>{t('Source || المصدر')}</span>{src.map(([d, p], i) => <button key={i} onClick={() => openDoc(d, p, from)}>{docById[d].ext === 'pdf' ? <><bdi dir="ltr">{short(d)}</bdi> · {t('p. || ص')} {p}</> : <bdi dir="ltr">{short(d)}</bdi>}</button>)}</div>; };
 export const short = (d) => d === 'uc' ? 'UC Handbook 2022' : d === 'vo' ? 'VOSOCC guide' : d.startsWith('icms-') ? 'ICMS ' + d.slice(5).toUpperCase() : /^v\d$/.test(d) ? 'Volume ' + d[1] : /^a\d/.test(d) ? 'Appendix ' + d.slice(1).replace('-', '.') : docById[d].t;
 const done = (d, m) => m.lessons.filter((l) => d[`${m.id}/${l.id}`]).length;
 
@@ -38,7 +38,7 @@ const Crumb = ({ a }) => { const t = useT(); return <nav className="crumb" aria-
 function Lesson({ m, l, i, d, sd }) {
   const t = useT(); const k = `${m.id}/${l.id}`; const qs = quiz.filter((q) => q[0] === m.id && q[1] === l.id); const mi = modules.indexOf(m); const nx = m.lessons[i + 1] ? `learn/${m.id}/${m.lessons[i + 1].id}` : modules[mi + 1] ? `learn/${modules[mi + 1].id}` : 'practice'; const pv = m.lessons[i - 1];
   return <article className="lesson"><Crumb a={[['learn', 'Learn || التعلّم'], ['learn/' + m.id, m.title]]} /><p className="step">{t('Lesson || الدرس')} {i + 1} {t('of || من')} {m.lessons.length}</p><h1>{t(l.title)}</h1>
-    {l.b.map((b, n) => <Block key={n} b={b} />)}<Src src={l.src} />
+    {l.b.map((b, n) => <Block key={n} b={b} />)}<Src src={l.src} from={k} />
     {qs.length > 0 && <section className="mini"><h2>{t('Check yourself || اختبر فهمك')}</h2>{qs.map((q) => <Question key={q[2]} q={q} />)}</section>}
     <div className="foot">{pv ? <a className="btn ghost" href={`#/learn/${m.id}/${pv.id}`}>{t('Previous || السابق')}</a> : <span />}<div className="row">{d[k] && <button className="link" onClick={() => sd((x) => { const y = { ...x }; delete y[k]; return y; })}><CircleCheck size={16} />{t('Learned. Undo || تم التعلّم. تراجع')}</button>}<button className="btn" onClick={() => { feel('good'); sd((x) => ({ ...x, [k]: 1 })); go(nx); }}>{d[k] ? t('Next || التالي') : t('Learned, next || تعلّمته، التالي')}<ArrowRight size={18} className="flip" /></button></div></div></article>;
 }
