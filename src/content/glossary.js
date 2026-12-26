@@ -4,7 +4,7 @@ export default [
 ['BoO','Base of Operations','قاعدة العمليات','The team’s camp: sleep, food, medical, equipment || معسكر الفريق: النوم والطعام والطبابة والمعدات'],
 ['CMCoord','Civil-Military Coordination','التنسيق المدني العسكري','Link between humanitarian actors and the military || الصلة بين الجهات الإنسانية والجيش'],
 ['EMT','Emergency Medical Team','فريق الطوارئ الطبية','Medical teams under WHO, separate from USAR || فرق طبية تابعة لمنظومة WHO ومنفصلة عن USAR'],
-['ERS','Emergency Response Section','قسم الاستجابة للطوارئ','OCHA Geneva section that runs the VOSOCC || قسم OCHA في جنيف الذي يدير VOSOCC'],
+['ERS','Emergency Response Section','قسم الاستجابة للطوارئ','OCHA Geneva section that hosts the INSARAG Secretariat and gives VOSOCC moderator rights || قسم OCHA في جنيف الذي يضم أمانة INSARAG ويمنح صلاحية المشرف على VOSOCC'],
 ['EXCON','Exercise Control','إدارة التمرين','The group that runs an exercise and sends injects || المجموعة التي تدير التمرين وترسل المدخلات'],
 ['GDACS','Global Disaster Awareness and Coordination System','النظام العالمي للإنذار بالكوارث وتنسيقها','Automatic disaster alerts, by colour || تنبيهات آلية للكوارث حسب اللون'],
 ['HNS','Host Nation Support','دعم الدولة المضيفة','What the affected country provides to incoming teams || ما تقدمه الدولة المتضررة للفرق القادمة'],
